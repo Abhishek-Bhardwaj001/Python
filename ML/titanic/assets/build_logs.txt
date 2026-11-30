@@ -1,0 +1,36 @@
+=========================: Iteratian 1 Base Build (26/11-28/11):==============
+Goal: Complete the pipeline till UI build (We Create Something than make it preety)
+
+Steps (EDA):
+1. Do a minimum analysis of different Columns. Identify the Cat and Num Columns
+2. Performed Univariate Analysis to understand Outliers, Missing Values, Skewness
+
+Steps (Feature Engineering):
+Split the Model in Train and Validation for fit Transform and Transform
+Performed Blind transformation of Catagorical Columns to Numerical values doing Dtype transformation for already num cols (Pclass, Survived) and Label Encoder for Nominal Categories
+
+Steps (Model Fitting)
+Train your base model on transformed data (for now we will pick Just logistic Regression)
+
+Steps (Model Deployment)
+Created the Pickle File
+Created the Predict API Url for model predictions
+Created React UI with prediction form as Component being fed in app for consumption.
+
+================================ Day 2 (EDA Enhancement) =========================================
+
+Steps (Univariate Analysis)
+1. Found Tickets are not all Unique means its been shared among passengers.
+2. Wrongfull Numerical Conversion of low Cardinal Categorical Columns is been observed.
+3. 17.7% of the total data has Null values in exactly 2 columns.
+4. The Age higher end outliers is 0.9% of the total data rows and 1.5% for the true Age values all males of different passenger class and started from different stops.
+5. There is high Spread of values for fair and acceptable spread for Age.
+6. Except for Age every other Numerical column has positive skewness.
+
+
+
+
+Learning:
+1. Logistic Regression is senstive to Null values so treat nulls before training the model on a data.
+2. Fast API and UI need to be aware of each other if they are running on different survers so a handshake is important to watch out for.
+3. Be Careful while reading Cramer's_V Score as a High Carinality Column (As much as something to close to unique identifier of rows) could very likely produce a very high score even though i may not be able to explain much relationship with the other variables.
