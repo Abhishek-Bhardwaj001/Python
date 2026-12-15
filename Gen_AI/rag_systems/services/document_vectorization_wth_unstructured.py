@@ -5,7 +5,7 @@ from unstructured.chunking.title import chunk_by_title
 from langchain_core.documents import Document
 
 def partition_document(file_path: str):
-    print(f"📄 Partitioning document: {file_path}")
+    print(f"Partitioning document: {file_path}")
     
     elements = partition_pdf(
         filename=file_path,
@@ -15,12 +15,12 @@ def partition_document(file_path: str):
         extract_image_block_to_payload=True
     )
     
-    print(f"✅ Extracted {len(elements)} elements")
+    print(f"Extracted {len(elements)} elements")
     return elements
 
 def create_chunks_by_title(elements):
     """Create intelligent chunks using title-based strategy"""
-    print("🔨 Creating smart chunks...")
+    print("Creating smart chunks...")
     
     chunks = chunk_by_title(
         elements, # The parsed PDF elements from previous step
@@ -29,7 +29,7 @@ def create_chunks_by_title(elements):
         combine_text_under_n_chars=500 # Merge tiny chunks under 500 chars with neighbors
     )
     
-    print(f"✅ Created {len(chunks)} chunks")
+    print(f"Created {len(chunks)} chunks")
     return chunks
 
 def separate_content_types(chunk):
